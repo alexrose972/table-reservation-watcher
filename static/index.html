@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Reservation Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">TABLE</div>
+    <div class="tagline">RESERVATION MONITOR</div>
+  </header>
+
+  <main>
+
+    <!-- ── Add watch ───────────────────────────────────────── -->
+    <section class="card">
+      <div class="section-label">WATCH A RESTAURANT</div>
+
+      <form id="add-form" autocomplete="off">
+        <div class="grid-2">
+          <div class="field">
+            <label class="label">RESTAURANT NAME</label>
+            <input class="input" type="text" name="restaurant_name" placeholder="Le Bernardin" required>
+          </div>
+          <div class="field">
+            <label class="label">RESY OR OPENTABLE URL</label>
+            <input class="input" type="url" name="url" placeholder="https://resy.com/cities/ny/…" required>
+          </div>
+        </div>
+
+        <div class="grid-2 grid-narrow">
+          <div class="field">
+            <label class="label">PARTY SIZE</label>
+            <input class="input" type="number" name="party_size" min="1" max="20" placeholder="2" required>
+          </div>
+          <div class="field">
+            <label class="label">NOTIFICATION EMAIL</label>
+            <input class="input" type="email" id="form-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="dates-group">
+          <label class="label">DATES &amp; TIME WINDOW <span class="label-hint">— UP TO 3</span></label>
+          <div id="dates-list"></div>
+          <button type="button" id="add-date-btn" class="btn-ghost">+ ADD DATE</button>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn-primary" id="submit-btn">START WATCHING</button>
+        </div>
+
+        <div id="form-msg" class="form-msg hidden"></div>
+      </form>
+    </section>
+
+    <!-- ── Watchlist ───────────────────────────────────────── -->
+    <section class="card">
+      <div class="watches-header">
+        <div class="section-label">ACTIVE WATCHES</div>
+        <div class="lookup-row">
+          <input class="input lookup-input" type="email" id="lookup-email" placeholder="Filter by email">
+          <button class="btn-outline" id="lookup-btn">VIEW MINE</button>
+          <button class="btn-ghost" id="view-all-btn">VIEW ALL</button>
+        </div>
+      </div>
+
+      <div id="watches-list">
+        <div class="empty">Enter your email above to see your watches, or view all.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Checks run daily at 9 AM ET</span>
+    <span class="dot">·</span>
+    <span>Resy + OpenTable</span>
+    <span class="dot">·</span>
+    <span>Email notification on match</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
